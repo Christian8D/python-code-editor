@@ -1,5 +1,5 @@
 def show_welcome() -> None:
-    """Show a quick terminal-style welcome for Unit 2."""
+    """Show a quick terminal-style welcome for Unit 4, Fitness Tracker."""
     print(
         r"""
   ________________________________________________
@@ -10,9 +10,9 @@ def show_welcome() -> None:
 |     \ V  V /  __/ | | (_| (_) | | | | | |  __/  |
 |      \_/\_/ \___| |_|\___\___/|_| |_| |_|\___|  |
 |                                                 |
-|            >>>  TO  UNIT  2  <<<                |
+|            >>>  TO  UNIT  4  <<<                |
 |   ==========================================    |
-|   #  Python Code Editor  |  press Run  #        |
+|   #       Fitness Tracker  |  press Run  #      |
 |   ==========================================    |
  \________________________________________________/
 """
@@ -22,87 +22,67 @@ def show_welcome() -> None:
 show_welcome()
 
 print("=" * 40)
-print("       WELCOME TO SMART FIT")
+print("         FITNESS TRACKER")
+print("              UNIT 4")
 print("=" * 40)
 
-age = int(input("Please write your Age: "))
+# Daily fitness goals
+Calories = float(input("Calories goal: "))
+Steps = int(input("Steps goal: "))
+Minutes = int(input("Exercise minutes goal: "))
+
+Goals = [Calories, Steps, Minutes]
+Activities = ["Calories", "Steps", "Exercise minutes"]
 
 
-def medicalCondition():
-    condition = input(
-        '\nDo you have any medical conditions?'
-        '\nPlease type "yes" or "no": '
-    ).lower().strip()
-
-    if condition != "yes" and condition != "no":
-        print("Invalid input. Please enter 'yes' or 'no'.")
-
-    elif age >= 40 and condition == "yes":
-        print("Medical clearance required before joining.")
-
-    elif age < 40 or condition == "no":
-        print("You can proceed with registration.")
-
-    return condition
+def weekly_average(records):
+    total = sum(records)
+    return total / len(records)
 
 
-if age < 18:
-
-    print("You are eligible for the Teen Fitness Program.")
-
-elif age >= 18 and age <= 40:
-
-    print("You are eligible for the Regular Fitness Program.")
-
-else:
-    print("You are eligible for the Senior Wellness Program.")
-
-
-condition = medicalCondition()
-
-print("\nSelect the membership of your choice:")
-print("1. Basic")
-print("2. Premium")
-
-membershipType = input(
-    "Type '1' for Basic or '2' for Premium: "
-).lower().strip()
-
-
-def personalTraining(membershipType):
-
-    if membershipType == "basic" or membershipType == "1":
-
-        training = input(
-            "Do you want to include personal training? (yes/no): "
-        ).lower().strip()
-
-        if training == "yes":
-            print("Basic plan with personal training: $45 per month.")
-
-        elif training == "no":
-            print("Basic plan: $30 per month.")
-
-        else:
-            print("Invalid input. Please enter 'yes' or 'no'.")
-
-        return training
-
-    elif membershipType == "premium" or membershipType == "2":
-        print("Premium plan: $60 per month.")
-
+def daily_goal(actual, target):
+    if actual >= target:
+        return "Goal met"
     else:
-        print("Error. Please select accordingly.")
+        return "Goal not met"
 
 
-training = personalTraining(membershipType)
+def performance_summary(records, goals, activities):
+    summary = ""
+
+    for i in range(len(activities)):
+        status = daily_goal(records[i], goals[i])
+        summary += f"{activities[i]}: {records[i]} - {status}\n"
+
+    return summary
 
 
-if (membershipType == "premium" or membershipType == "2") and age < 30:
-    print("You qualify for a youth discount! 10% off your plan.")
+weeklyData = []
 
-if (membershipType == "basic" or membershipType == "1") and training == "no":
-    print("Consider upgrading to Premium for more benefits!")
+# Record daily progress
+for day in range(1, 8):
+    print(f"\nDay {day}")
 
-if (membershipType == "premium" or membershipType == "2") and condition == "yes":
-    print("We recommend a free consultation before starting.")
+    dailyData = []
+
+    for activity in Activities:
+        value = float(input(f"{activity}: "))
+        dailyData.append(value)
+
+    weeklyData.append(dailyData)
+
+    print("\nDaily performance:")
+    print(performance_summary(dailyData, Goals, Activities))
+
+
+# Calculate weekly averages
+print("\nWeekly averages:")
+
+for i in range(len(Activities)):
+    records = []
+
+    for day in weeklyData:
+        records.append(day[i])
+
+    average = weekly_average(records)
+    print(f"{Activities[i]}: {average:.2f}")
